@@ -21,35 +21,28 @@
 
 <body>
 
+
     <!-- =================================
-         MÚSICA
+         MÚSICA DE FONDO
     ================================== -->
 
     <audio
         id="musica"
         loop
+        preload="auto"
     >
+
         <source
-            src="music/video.mp3"
+            src="music/musica.mp3"
             type="audio/mpeg"
         >
 
-        Tu navegador no soporta audio.
     </audio>
 
 
-    <!-- BOTÓN DE MÚSICA -->
-
-    <button
-        id="btnMusica"
-        class="btn-musica"
-    >
-        🔇
-    </button>
-
 
     <!-- =================================
-         FONDO
+         FONDO ANIMADO
     ================================== -->
 
     <div class="stars"></div>
@@ -64,14 +57,17 @@
     <div class="glow glow2"></div>
 
 
+
     <!-- =================================
-         CONTENIDO
+         CONTENIDO PRINCIPAL
     ================================== -->
 
     <main class="container">
 
 
-        <!-- PANTALLA INICIAL -->
+        <!-- =================================
+             PANTALLA INICIAL
+        ================================== -->
 
         <section
             id="inicio"
@@ -103,7 +99,9 @@
 
 
 
-        <!-- SEGUNDA PANTALLA -->
+        <!-- =================================
+             SEGUNDA PANTALLA
+        ================================== -->
 
         <section
             id="mensaje"
@@ -146,7 +144,9 @@
 
 
 
-        <!-- CARTA -->
+        <!-- =================================
+             CARTA
+        ================================== -->
 
         <section
             id="carta"
@@ -215,7 +215,9 @@
 
 
 
-        <!-- JARDÍN -->
+        <!-- =================================
+             JARDÍN
+        ================================== -->
 
         <section
             id="jardin"
@@ -239,6 +241,7 @@
 
             <div class="jardin-container">
 
+
                 <div class="luna">
                     🌙
                 </div>
@@ -248,21 +251,26 @@
                     🌷
                 </div>
 
+
                 <div class="flor-jardin f2">
                     🌹
                 </div>
+
 
                 <div class="flor-jardin f3">
                     🌸
                 </div>
 
+
                 <div class="flor-jardin f4">
                     🌻
                 </div>
 
+
                 <div class="flor-jardin f5">
                     🌷
                 </div>
+
 
             </div>
 
@@ -277,7 +285,9 @@
 
 
 
-        <!-- FINAL -->
+        <!-- =================================
+             FINAL
+        ================================== -->
 
         <section
             id="final"
@@ -327,6 +337,7 @@
     </main>
 
 
+
     <!-- =================================
          PARTICULAS
     ================================== -->
@@ -334,9 +345,15 @@
     <div id="particles"></div>
 
 
-    <!-- JAVASCRIPT -->
 
-    <script src="js/script.js"></script>
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script
+        src="js/script.js"
+    ></script>
+
 
 </body>
 
