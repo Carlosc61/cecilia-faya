@@ -1,82 +1,28 @@
 // ========================================
-// MÚSICA
+// ELEMENTOS
 // ========================================
 
 const musica =
     document.getElementById("musica");
 
-const btnMusica =
-    document.getElementById("btnMusica");
-
 const btnComenzar =
     document.getElementById("btnComenzar");
-
-
-// ========================================
-// INICIAR MÚSICA
-// AL PRESIONAR DESCUBRIR
-// ========================================
-
-btnComenzar.addEventListener(
-    "click",
-    function () {
-
-        musica.volume = 0.4;
-
-        musica.play()
-            .then(() => {
-
-                btnMusica.innerHTML = "🎵";
-
-            })
-            .catch(error => {
-
-                console.log(
-                    "No se pudo reproducir la música"
-                );
-
-            });
-
-    }
-);
-
-
-// ========================================
-// BOTÓN PLAY / PAUSA
-// ========================================
-
-btnMusica.addEventListener(
-    "click",
-    function () {
-
-        if (
-            musica.paused
-        ) {
-
-            musica.play();
-
-            btnMusica.innerHTML =
-                "🎵";
-
-        } else {
-
-            musica.pause();
-
-            btnMusica.innerHTML =
-                "🔇";
-
-        }
-
-    }
-);
-
-// ========================================
-// CAMBIO DE PANTALLAS
-// ========================================
 
 const pantallas =
     document.querySelectorAll(".pantalla");
 
+
+// ========================================
+// CONFIGURACIÓN DE MÚSICA
+// ========================================
+
+// Volumen inicial
+musica.volume = 0;
+
+
+// ========================================
+// CAMBIAR DE PANTALLA
+// ========================================
 
 function cambiarPantalla(id) {
 
@@ -91,31 +37,99 @@ function cambiarPantalla(id) {
     );
 
 
-    document
-        .getElementById(id)
-        .classList.add("activa");
+    const pantallaNueva =
+        document.getElementById(id);
+
+
+    pantallaNueva.classList.add(
+        "activa"
+    );
 
 }
 
 
 // ========================================
-// BOTÓN COMENZAR
+// MÚSICA DE FONDO
 // ========================================
 
-document
-    .getElementById("btnComenzar")
-    .addEventListener(
-        "click",
-        function () {
+// La música comienza cuando Cecilia
+// presiona el botón "Descubrir"
 
-            cambiarPantalla(
-                "mensaje"
+btnComenzar.addEventListener(
+    "click",
+    function () {
+
+
+        // Intentar reproducir
+        musica.play()
+            .then(() => {
+
+
+                console.log(
+                    "🎵 Música iniciada"
+                );
+
+
+                // Fade in
+                let volumen = 0;
+
+
+                const fadeIn =
+                    setInterval(
+                        function () {
+
+
+                            if (
+                                volumen <
+                                0.35
+                            ) {
+
+                                volumen +=
+                                    0.01;
+
+                                musica.volume =
+                                    volumen;
+
+                            } else {
+
+                                clearInterval(
+                                    fadeIn
+                                );
+
+                            }
+
+                        },
+
+                        100
+                    );
+
+
+            })
+            .catch(
+                error => {
+
+                    console.log(
+                        "Error al reproducir:",
+                        error
+                    );
+
+                }
             );
 
-            crearParticulas();
 
-        }
-    );
+        // Cambiar pantalla
+        cambiarPantalla(
+            "mensaje"
+        );
+
+
+        // Crear partículas
+        crearParticulas();
+
+
+    }
+);
+
 
 
 // ========================================
@@ -128,12 +142,15 @@ document
         "click",
         function () {
 
+
             cambiarPantalla(
                 "carta"
             );
 
+
         }
     );
+
 
 
 // ========================================
@@ -146,14 +163,18 @@ document
         "click",
         function () {
 
+
             cambiarPantalla(
                 "jardin"
             );
 
+
             crearParticulas();
+
 
         }
     );
+
 
 
 // ========================================
@@ -166,26 +187,26 @@ document
         "click",
         function () {
 
+
             cambiarPantalla(
                 "final"
             );
 
+
             crearParticulas();
 
-            setInterval(
-                crearParticula,
-                500
-            );
 
         }
     );
 
 
+
 // ========================================
-// CREAR PARTÍCULAS
+// CREAR MUCHAS PARTÍCULAS
 // ========================================
 
 function crearParticulas() {
+
 
     for (
         let i = 0;
@@ -193,21 +214,25 @@ function crearParticulas() {
         i++
     ) {
 
+
         setTimeout(
             crearParticula,
             i * 200
         );
+
 
     }
 
 }
 
 
+
 // ========================================
-// UNA PARTÍCULA
+// CREAR UNA PARTÍCULA
 // ========================================
 
 function crearParticula() {
+
 
     const particula =
         document.createElement(
@@ -218,19 +243,26 @@ function crearParticula() {
     const emojis = [
 
         "💜",
+
         "✨",
+
         "💖",
+
         "🌸",
+
         "🌷",
+
         "⭐"
 
     ];
 
 
+    // Clase
     particula.className =
         "particula";
 
 
+    // Emoji aleatorio
     particula.innerText =
 
         emojis[
@@ -242,6 +274,7 @@ function crearParticula() {
         ];
 
 
+    // Posición horizontal
     particula.style.left =
 
         Math.random()
@@ -251,6 +284,7 @@ function crearParticula() {
         "vw";
 
 
+    // Velocidad aleatoria
     particula.style.animationDuration =
 
         (
@@ -264,6 +298,7 @@ function crearParticula() {
         "s";
 
 
+    // Agregar al documento
     document
         .getElementById(
             "particles"
@@ -273,6 +308,7 @@ function crearParticula() {
         );
 
 
+    // Eliminar después
     setTimeout(
         () => {
 
@@ -281,7 +317,23 @@ function crearParticula() {
         },
 
         7000
-
     );
 
+
 }
+
+
+
+// ========================================
+// PARTÍCULAS AUTOMÁTICAS
+// ========================================
+
+setInterval(
+    function () {
+
+        crearParticula();
+
+    },
+
+    2500
+);
